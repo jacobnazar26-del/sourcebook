@@ -144,3 +144,18 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-si
 .tags-bg span{background:#EBE4D6;border-radius:8px;padding:8px 14px;font-weight:600;font-size:15px}
 .tags-bg .cr{background:var(--ink2);color:var(--gold)}.tags-bg .exp{background:#F3E1C8;color:var(--brass)}
 @media(max-width:600px){.tags-bg{display:none}}
+
+/* not a store */
+.ns-p{color:var(--body);font-size:18px;max-width:46ch;margin:18px 0 24px}
+.ns-btn{display:inline-block;background:var(--ink2);color:var(--plaster);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:100px}
+.ns-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+.ns-flow figure{margin:0;background:var(--cream);border:1px solid #DDD6C8;border-radius:14px;overflow:hidden}
+.ns-flow img{aspect-ratio:1;object-fit:cover;width:100%}
+.ns-flow figcaption,.ns-sell{padding:10px 12px;font-size:14px;color:var(--body);line-height:1.35}
+.ns-flow b{display:block;color:var(--ink2)}
+.ns-sell{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:var(--ink2)!important;border-color:var(--ink2)!important}
+.ns-sell,.ns-sell b{color:var(--plaster)!important}
+.ns-sell b{color:var(--gold)!important;font-family:'Space Grotesk';font-size:18px}
+.ns-arrow{color:var(--brass);font-size:22px;font-weight:700}
+@media(max-width:760px){.ns-flow{grid-template-columns:minmax(0,1fr)}.ns-arrow{transform:rotate(90deg);justify-self:center}}
+.notstore + .band.light{border-top:1px solid #DDD6C8}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walkthrough: how Sourcebook gets used</title>
+<meta name="description" content="A step-by-step walkthrough of how a Pilates studio and a landlord use Sourcebook to get brand photos, post them, and stay current.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.wt-hero{padding:72px 0 40px;background:radial-gradient(ellipse at 80% 0%,#22352C 0%,var(--ink) 60%)}
+.wt-hero h1{font-size:clamp(38px,5vw,64px);letter-spacing:-.02em;max-width:18ch}
+.answer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.wcard{background:var(--cream);border:1px solid #DDD6C8;border-radius:16px;overflow:hidden;color:var(--ink2)}
+.wcard img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.wcard div{padding:14px 16px}
+.wcard b{display:block;font-family:'Space Grotesk';font-size:18px;margin-bottom:4px}
+.wcard span{color:var(--body);font-size:15px;line-height:1.45;display:block}
+.big-line{font-family:'Space Grotesk';font-size:clamp(22px,2.4vw,30px);line-height:1.25;max-width:40ch;margin:36px 0 0;color:var(--ink2)}
+.big-line em{font-style:normal;color:var(--brass)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 8px}
+.tabs button{font:600 16px Inter,sans-serif;padding:12px 20px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--plaster);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--plaster);color:var(--ink)}
+.story{display:none}.story.on{display:block}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:48px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);font:700 18px 'Space Grotesk';margin-bottom:14px}
+.step h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
+.step p{color:var(--mute);margin:0 0 10px;max-width:52ch}
+.step .who-tag{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block}
+.step .before{background:#2A1E14;border:1px solid #5A4024;border-radius:12px;padding:12px 14px;color:#E8D3B3;font-size:15px;margin-top:14px}
+.step .before b{color:#F2C98A}
+.vis{display:flex;justify-content:center}
+/* phone */
+.phone{width:300px;max-width:100%;background:#000;border-radius:38px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.screen{background:#fff;color:#111;border-radius:30px;overflow:hidden;font:14px/1.4 Inter,sans-serif}
+.ig-top{display:flex;align-items:center;gap:8px;padding:12px}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#C9A15B,#5E7F6E);flex:none}
+.ig-top b{font-size:13px}.ig-top small{display:block;color:#666;font-size:11px}
+.screen img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.ig-act{padding:10px 12px 2px;font-size:20px;letter-spacing:6px}
+.ig-cap{padding:2px 12px 14px;font-size:13px}
+.ig-cap .cr{color:#666;font-size:12px;display:block;margin-top:4px}
+/* texts */
+.texts{background:#F2F2F7;padding:16px 12px 22px;display:flex;flex-direction:column;gap:8px;min-height:330px}
+.texts .hd{text-align:center;color:#666;font-size:12px;margin-bottom:4px}
+.bub{max-width:78%;padding:8px 12px;border-radius:18px;font-size:14px}
+.me{align-self:flex-end;background:#0A84FF;color:#fff}
+.them{align-self:flex-start;background:#E5E5EA}
+.texts .read{align-self:flex-end;font-size:11px;color:#888}
+/* app card */
+.card-ui{width:380px;max-width:100%;background:var(--cream);color:var(--ink2);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.card-ui .cov{height:150px;background-size:cover;background-position:center;position:relative}
+.card-ui .cov span{position:absolute;left:14px;bottom:12px;color:#fff;font:700 22px 'Space Grotesk';text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.card-ui .bd{padding:16px;display:flex;flex-direction:column;gap:10px}
+.card-ui .meta{color:#6B716D;font-size:14px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;border:1.5px solid}
+.pill.ok{color:#2F6B4F;border-color:#2F6B4F}.pill.wait{color:#8A5A1C;border-color:#8A5A1C}
+.ui-btn{background:var(--ink2);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;text-align:center}
+.ui-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.arrow{font-size:14px;color:#6B716D}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thumbs img{aspect-ratio:1;object-fit:cover;border-radius:8px}
+.blur img{filter:blur(6px)}
+/* notification */
+.lock{background:linear-gradient(180deg,#2B3A33,#141C18);padding:26px 12px;min-height:420px;color:#fff}
+.lock .time{text-align:center;font:600 54px 'Space Grotesk';margin:10px 0 24px}
+.notif{background:rgba(255,255,255,.88);color:#111;border-radius:16px;padding:12px;display:flex;gap:10px;margin-bottom:10px}
+.notif .ic{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--gold) 50%,var(--plaster) 50%);flex:none}
+.notif b{font-size:13px}.notif p{margin:2px 0 0;font-size:13px;color:#222}
+.notif small{color:#666;font-size:11px;float:right}
+.notif img{width:100%;border-radius:10px;margin-top:8px;aspect-ratio:4/3;object-fit:cover}
+/* listing */
+.listing{width:420px;max-width:100%;background:#fff;color:#111;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);font:14px/1.45 Inter,sans-serif}
+.listing .gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:230px}
+.listing .gal img{width:100%;height:100%;object-fit:cover}
+.listing .gal img:first-child{grid-row:span 2}
+.listing .bd{padding:14px 16px}
+.listing .lprice{font:700 22px 'Space Grotesk'}
+.listing ul{margin:8px 0 0;padding-left:18px;color:#333}
+.listing .cr{color:#777;font-size:12px;margin-top:8px}
+.swap{position:relative}
+.flag{position:absolute;top:10px;left:10px;right:10px;background:#8A5A1C;color:#fff;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;z-index:2}
+.old{opacity:.5;filter:grayscale(.6)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:440px;max-width:100%}
+.ba figure{margin:0;background:var(--cream);color:var(--ink2);border-radius:14px;overflow:hidden}
+.ba img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.ba figcaption{padding:10px 12px;font-size:14px}
+.ba figcaption b{display:block}
+/* result */
+.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:440px;max-width:100%}
+.result div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.result b{font:700 30px 'Space Grotesk';color:var(--gold);display:block}
+.result span{color:var(--mute);font-size:14px;line-height:1.35;display:block}
+.recap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.recap div{background:var(--cream);border:1px solid #DDD6C8;border-radius:14px;padding:18px;color:var(--body)}
+.recap b{display:block;color:var(--ink2);font-family:'Space Grotesk';font-size:20px;margin-bottom:6px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn-dark{background:var(--ink2);color:var(--plaster);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:100px}
+@media(max-width:900px){.answer,.recap{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:minmax(0,1fr);gap:28px}.links{display:none}}
+@media(max-width:520px){.answer,.recap{grid-template-columns:minmax(0,1fr)}.result{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap navrow">
+    <a class="logo" href="index.html"><i></i>Sourcebook</a>
+    <nav class="links">
+      <a href="#why">Why it exists</a>
+      <a href="#walk">Walkthrough</a>
+      <a href="index.html">Back to site</a>
+    </nav>
+    <a class="btn-sm" href="app/">Open the app</a>
+  </div>
+</header>
+
+<main>
+<section class="wt-hero">
+  <div class="wrap">
+    <p class="kicker">Walkthrough</p>
+    <h1>Sourcebook isn’t a store. Nobody buys anything here.</h1>
+    <p class="sub">It’s where businesses get the <b>photos and videos</b> they need to advertise the products they already sell. Below, two real-world stories, step by step.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="band light" id="why">
+  <div class="wrap">
+    <p class="kicker dark">The question everyone asks first</p>
+    <h2>“Why would anyone need a faucet company’s photos?”</h2>
+    <p class="big-line">Because Halden doesn’t sell its faucets to you directly. <em>Hundreds of other businesses do</em>, and every one of them has to advertise those faucets with pictures.</p>
+    <div class="answer">
+      <div class="wcard"><img src="app/img/halden1.jpg" alt="Brass and black kitchen faucets" loading="lazy"><div><b>A plumbing showroom</b><span>Sells Halden faucets. Posts them on Instagram and its website to get people in the door.</span></div></div>
+      <div class="wcard"><img src="app/img/halden0.jpg" alt="Loft kitchen with a brass faucet" loading="lazy"><div><b>A landlord</b><span>Installed Halden fixtures in 40 new apartments. Shows them off in listings to rent units faster.</span></div></div>
+      <div class="wcard"><img src="app/img/halden7.jpg" alt="Bright primary bathroom" loading="lazy"><div><b>An interior designer</b><span>Puts Halden photos in a pitch deck so a client can picture the bathroom before buying.</span></div></div>
+      <div class="wcard"><img src="app/img/halden2.jpg" alt="Moody bathroom film still" loading="lazy"><div><b>A home creator</b><span>Makes a TikTok about a bathroom reno and wants clean shots of the faucet they used.</span></div></div>
+    </div>
+    <p class="big-line">Halden already has great photos. Today these businesses get them by <em>texting a sales rep and waiting</em>, or by screenshotting the brand’s website. Sourcebook is the one place to get them, with permission, and they update themselves when the brand changes.</p>
+  </div>
+</section>
+
+<!-- WALKTHROUGH -->
+<section class="band" id="walk">
+  <div class="wrap">
+    <p class="kicker">Step by step</p>
+    <h2>Pick a story.</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="s1" id="t1">Pilates studio + grip socks</button>
+      <button role="tab" aria-selected="false" aria-controls="s2" id="t2">Landlord + furniture &amp; fixtures</button>
+    </div>
+
+    <!-- STORY 1 -->
+    <div class="story on" id="s1" role="tabpanel" aria-labelledby="t1">
+      <div class="step">
+        <div>
+          <span class="num">1</span>
+          <span class="who-tag">The setup</span>
+          <h3>A Pilates studio sells grip socks at the front desk.</h3>
+          <p>The owner stocks Gripwell socks, vitamins and water bottles. Like most small businesses now, she sells them by <b>posting them online</b>, mostly on Instagram.</p>
+          <p>To post them she needs good photos. Gripwell already has professional ones.</p>
+        </div>
+        <div class="vis"><div class="card-ui"><div class="cov" style="background-image:url(app/img/gripwell7.jpg)"><span>Front desk shelf</span></div><div class="bd"><span class="meta">What she sells: Gripwell grip socks, vitamins, water bottles</span></div></div></div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="num">2</span>
+          <span class="who-tag">Today, without Sourcebook</span>
+          <h3>She texts the sales rep and waits.</h3>
+          <p>Gripwell launches a limited-edition holiday sock. She hears about it late, asks the rep for photos, and gets them days later. By then the drop is half sold out.</p>
+          <div class="before"><b>The problem:</b> slow, one-at-a-time asks. The brand’s team answers the same text from hundreds of studios.</div>
+        </div>
+        <div class="vis"><div class="phone"><div class="screen texts">
+          <div class="hd">Gripwell rep · Messages</div>
+          <div class="bub me">Hi! Do you have photos of the new holiday sock? Want to post it</div>
+          <div class="read">Delivered · Mon</div>
+          <div class="bub me">Following up on this 🙏</div>
+          <div class="read">Delivered · Wed</div>
+          <div class="bub them">Sorry for the delay!! Here’s a Google Drive link, some might be old</div>
+          <div class="read" style="align-self:flex-start">Fri</div>
+        </div></div></div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="num">3</span>
+          <span class="who-tag">With Sourcebook</span>
+          <h3>She requests access once. Gripwell approves in one click.</h3>
+          <p>She finds Gripwell in the app, taps <b>Request access</b> and says what it’s for (“Pilates studio, Instagram”). Gripwell sees it in their inbox and taps <b>Approve</b>.</p>
+          <p>Now she can grab any Gripwell photo, with clear rules on where she can use it and the credit line already written.</p>
+        </div>
+        <div class="vis"><div class="card-ui"><div class="cov" style="background-image:url(app/img/gripwell0.jpg)"><span>Gripwell Socks</span></div><div class="bd">
+          <div class="ui-row"><span class="pill wait">Request sent</span><span class="arrow">→</span><span class="pill ok">Approved ✓</span></div>
+          <div class="thumbs"><img src="app/img/gripwell1.jpg" alt="Sage grip sock"><img src="app/img/gripwell5.jpg" alt="Pilates class campaign photo"><img src="app/img/gripwell6.jpg" alt="Red holiday grip sock"></div>
+          <span class="meta">Use on: Web · Social · Credit: “Courtesy of Gripwell Socks”</span>
+        </div></div></div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="num">4</span>
+          <span class="who-tag">The key part: live updates</span>
+          <h3>The holiday sock drops. She knows instantly.</h3>
+          <p>Because she <b>follows</b> Gripwell, the moment they publish the new sock she gets an alert with the photos ready to use. No text, no waiting.</p>
+          <p>The same alert goes to every studio, gym and creator that follows Gripwell, all at once.</p>
+        </div>
+        <div class="vis"><div class="phone"><div class="screen lock">
+          <div class="time">9:41</div>
+          <div class="notif"><span class="ic"></span><div style="flex:1"><small>now</small><b>Sourcebook · Gripwell Socks</b><p>Limited-edition holiday sock is live. Photos and a 10-sec reel are ready. Post while it’s in stock.</p><img src="app/img/gripwell6.jpg" alt="Red and cream holiday grip sock"></div></div>
+        </div></div></div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="num">5</span>
+          <span class="who-tag">Result</span>
+          <h3>She posts it the same morning.</h3>
+          <p>Professional photo, correct product, credit included. Clients see it, and buy the socks at the front desk before class.</p>
+          <p>She didn’t buy anything on Sourcebook. She got what she needed to <b>sell what she already stocks</b>.</p>
+        </div>
+        <div class="vis"><div class="phone"><div class="screen">
+          <div class="ig-top"><span class="av"></span><div><b>corestudio.pilates</b><small>Tribeca</small></div></div>
+          <img src="app/img/gripwell6.jpg" alt="Holiday grip sock as an Instagram post">
+          <div class="ig-act">♡ ◯ ➤</div>
+          <div class="ig-cap"><b>corestudio.pilates</b> The holiday grip sock just landed 🎄 Limited run, grab a pair at the front desk before Saturday’s class.<span class="cr">📸 Courtesy of Gripwell Socks</span></div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <!-- STORY 2 -->
+    <div class="story" id="s2" role="tabpanel" aria-labelledby="t2">
+      <div class="step">
+        <div>
+          <span class="num">1</span>
+          <span class="who-tag">The setup</span>
+          <h3>A landlord has 40 new apartments to rent.</h3>
+          <p>The building on Kent Ave just finished. The model units are furnished with <b>Oak &amp; Linen</b> sofas, <b>Halden</b> brass faucets, <b>Arc &amp; Ember</b> lights and <b>Stonegate</b> counters.</p>
+          <p>Every month a unit sits empty costs the landlord rent. Good listings rent faster.</p>
+        </div>
+        <div class="vis"><div class="card-ui"><div class="cov" style="background-image:url(app/img/oak0.jpg)"><span>Kent Ave, model unit</span></div><div class="bd"><span class="meta">40 units · leasing now · finishes by 4 brands</span></div></div></div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="num">2</span>
+          <span class="who-tag">With Sourcebook</span>
+          <h3>Their marketer builds one “Kent Ave” kit.</h3>
+          <p>A <b>kit</b> is a folder for one project. They pull each brand’s best photos into it: the sofa, the brass kitchen, the sconce, the quartz.</p>
+          <p>Brand photos are professionally shot, so the listing looks like a magazine, not a phone snapshot.</p>
+        </div>
+        <div class="vis"><div class="card-ui"><div class="bd">
+          <b style="font-family:'Space Grotesk';font-size:20px">Kent Ave rentals, model units</b>
+          <span class="meta">Oak &amp; Linen · Halden · Arc &amp; Ember · Stonegate</span>
+          <div class="thumbs"><img src="app/img/oak1.jpg" alt="Sofa"><img src="app/img/halden0.jpg" alt="Brass kitchen"><img src="app/img/arc1.jpg" alt="Sconce"><img src="app/img/stonegate1.jpg" alt="Quartz slab"><img src="app/img/oak6.jpg" alt="Dining table"><img src="app/img/arc0.jpg" alt="Pendants"></div>
+          <div class="ui-row"><span class="pill ok">Synced · latest version</span></div>
+          <div class="ui-btn">Export marketing pack</div>
+        </div></div></div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="num">3</span>
+          <span class="who-tag">Use</span>
+          <h3>The photos go straight into the listing.</h3>
+          <p>The listing, website and brochure name the brands, which is a selling point: “Halden brushed-brass fixtures, Stonegate quartz.” Credit lines come attached, so it’s all allowed.</p>
+        </div>
+        <div class="vis"><div class="listing">
+          <div class="gal"><img src="app/img/oak0.jpg" alt="Living room"><img src="app/img/halden0.jpg" alt="Kitchen"><img src="app/img/stonegate0.jpg" alt="Quartz island"></div>
+          <div class="bd"><div class="lprice">$3,950/mo · 1 bed</div><span style="color:#555">Kent Ave, Williamsburg · Available now</span>
+          <ul><li>Halden brushed-brass fixtures</li><li>Stonegate quartz waterfall island</li><li>Furnished model by Oak &amp; Linen</li></ul>
+          <div class="cr">Photos courtesy of Oak &amp; Linen, Halden, Stonegate</div></div>
+        </div></div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="num">4</span>
+          <span class="who-tag">The key part: live updates</span>
+          <h3>The sofa gets discontinued. The listing doesn’t go stale.</h3>
+          <p>Oak &amp; Linen stops making the oat bouclé sofa and posts an update. The kit swaps in the new version automatically, and the marketer gets a checklist of places still showing the old one.</p>
+          <div class="before"><b>Without this:</b> the old sofa stays in listings for months, and renters ask for something that no longer exists.</div>
+        </div>
+        <div class="vis"><div class="ba">
+          <figure class="swap"><span class="flag">Discontinued</span><img class="old" src="app/img/oak1.jpg" alt="Old sofa, discontinued"><figcaption><b>Before</b>Harlow in oat bouclé</figcaption></figure>
+          <figure><img src="app/img/oak7.jpg" alt="Replacement furniture in an amenity lounge"><figcaption><b>Synced ✓</b>Replaced in every kit</figcaption></figure>
+        </div></div>
+      </div>
+
+      <div class="step">
+        <div>
+          <span class="num">5</span>
+          <span class="who-tag">Why it matters for real estate</span>
+          <h3>Units rent faster, and the brands get seen.</h3>
+          <p>Better listings help lease units sooner, which cuts the cost of empty apartments. The brands get their products shown in hundreds of listings across the city, without anyone emailing them.</p>
+        </div>
+        <div class="vis"><div class="result">
+          <div><b>1</b><span>place to get every brand’s photos</span></div>
+          <div><b>0</b><span>emails to sales reps</span></div>
+          <div><b>Auto</b><span>updates when a brand changes</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECAP -->
+<section class="band light">
+  <div class="wrap">
+    <p class="kicker dark">In one line</p>
+    <h2>Ask once, get approved, grab the photos, and they stay current.</h2>
+    <div class="recap">
+      <div><b>1. Follow</b>Find the brands you sell and follow them.</div>
+      <div><b>2. Request</b>Ask for access once. The brand approves in a click.</div>
+      <div><b>3. Use</b>Put photos in a kit and post them, credit included.</div>
+      <div><b>4. Stay synced</b>New drops and changes reach you instantly.</div>
+    </div>
+    <p class="fine">Works the same in any industry: a café with its coffee roaster, a boutique with a clothing brand, a salon with a skincare line. The business pays nothing; brands pay to reach them.</p>
+    <div class="cta"><a class="btn-dark" href="app/">Try it in the prototype →</a><a class="btn-dark" style="background:transparent;color:var(--ink2);border:1px solid #BFB6A4" href="index.html">Back to the main site</a></div>
+  </div>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.story').forEach(s=>s.classList.toggle('on',s.id===t.getAttribute('aria-controls')));
+}));
+</script>
+</body>
+</html>
